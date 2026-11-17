@@ -1,0 +1,309 @@
+
+version: 2
+
+models:
+  - name: stg_wbl_work
+    description: >
+      WBL 2026 detailed Work indicators for 190 economies.
+
+      LF = Legal Framework
+      SF = Supportive Framework
+      EP = Enforcement Perceptions
+
+      Numeric scores are converted to FLOAT, including
+      fractional indicator scores. Yes/No indicators
+      remain text.
+
+      Three verified duplicate topic-score columns
+      are excluded.
+
+      EP measures experts' perceptions of enforcement,
+      not directly observed enforcement outcomes.
+      Missing EP values are permitted.
+
+    columns:
+
+      # ======================================
+      # Economy information
+      # ======================================
+
+      - name: economy
+        description: "Economy name as provided by WBL."
+        data_tests:
+          - not_null
+
+      - name: economy_code
+        description: "WBL economy code."
+        data_tests:
+          - not_null
+
+      - name: iso_code
+        description: "ISO country or economy code."
+
+      - name: region
+        description: "Geographic region assigned by WBL."
+
+      - name: income_group
+        description: >
+          Economy income classification.
+          Missing values are permitted.
+
+      - name: report_year
+        description: "WBL reporting year."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2026]
+                quote: false
+
+      # ======================================
+      # Overall Work topic scores
+      # ======================================
+
+      - name: lf_work_score
+        description: >
+          Work Legal Framework topic score, 0-100.
+          Measures legal protections related to
+          women's employment rights.
+        data_tests:
+          - not_null
+
+      - name: sf_work_score
+        description: >
+          Work Supportive Framework topic score, 0-100.
+          Measures policies and mechanisms supporting
+          women's employment rights.
+        data_tests:
+          - not_null
+
+      - name: ep_work_score
+        description: >
+          Work Enforcement Perceptions topic score, 0-100.
+          Based on expert assessments of enforcement.
+          Missing observations are permitted.
+
+      # ======================================
+      # LEGAL FRAMEWORK (LF)
+      # ======================================
+
+      # LF 3.1: Right to get a job
+
+      - name: lf_right_to_get_job
+        description: >
+          WBL LF 3.1: Whether the law allows women
+          to get a job in the same way as men.
+
+      - name: lf_right_to_get_job_legal_basis
+        description: >
+          Legal basis supporting women's right
+          to get a job (LF 3.1).
+
+      # LF 3.2: Recruitment discrimination
+
+      - name: lf_recruitment_discrimination
+        description: >
+          WBL LF 3.2: Whether the law prohibits
+          discrimination in recruitment based on
+          marital status, parental status or age.
+          Numeric indicator with fractional scores.
+
+      - name: lf_recruitment_marital_status
+        description: >
+          WBL LF 3.2.1: Whether the law prohibits
+          recruitment discrimination based on
+          marital status.
+        data_tests: &yes_no_test
+          - accepted_values:
+              arguments:
+                values: ['Yes', 'No']
+
+      - name: lf_recruitment_marital_status_legal_basis
+        description: >
+          Legal basis for protection against recruitment
+          discrimination based on marital status.
+
+      - name: lf_recruitment_parental_status
+        description: >
+          WBL LF 3.2.2: Whether the law prohibits
+          recruitment discrimination based on
+          parental status.
+        data_tests: *yes_no_test
+
+      - name: lf_recruitment_parental_status_legal_basis
+        description: >
+          Legal basis for protection against recruitment
+          discrimination based on parental status.
+
+      - name: lf_recruitment_age
+        description: >
+          WBL LF 3.2.3: Whether the law prohibits
+          recruitment discrimination based on age.
+        data_tests: *yes_no_test
+
+      - name: lf_recruitment_age_legal_basis
+        description: >
+          Legal basis for protection against
+          recruitment discrimination based on age.
+
+      # LF 3.3: Employment discrimination
+
+      - name: lf_gender_employment_discrimination
+        description: >
+          WBL LF 3.3: Whether the law prohibits
+          discrimination in employment based on gender.
+
+      - name: lf_gender_employment_discrimination_legal_basis
+        description: >
+          Legal basis supporting the prohibition
+          of gender discrimination in employment.
+
+      # LF 3.4: Flexible work
+
+      - name: lf_flexible_work
+        description: >
+          WBL LF 3.4: Whether the law allows employees
+          to request flexible work arrangements.
+          Numeric indicator with fractional scores.
+
+      - name: lf_flexible_work_time
+        description: >
+          WBL LF 3.4.1: Whether employees can request
+          flexibility regarding their working time.
+        data_tests: *yes_no_test
+
+      - name: lf_flexible_work_time_legal_basis
+        description: >
+          Legal basis supporting requests
+          for flexible working time.
+
+      - name: lf_flexible_work_place
+        description: >
+          WBL LF 3.4.2: Whether employees can request
+          flexibility regarding their place of work.
+        data_tests: *yes_no_test
+
+      - name: lf_flexible_work_place_legal_basis
+        description: >
+          Legal basis supporting requests
+          for flexibility in work location.
+
+      # ======================================
+      # SUPPORTIVE FRAMEWORK (SF)
+      # ======================================
+
+      # SF 3.1: Complaint mechanisms
+
+      - name: sf_gender_discrimination_complaints
+        description: >
+          WBL SF 3.1: Whether a specialized body
+          receives complaints about gender
+          discrimination in employment.
+
+      - name: sf_gender_discrimination_complaints_source
+        description: >
+          Source information supporting the existence
+          of a specialized complaint-handling body.
+
+      # SF 3.2: Fair recruitment awareness
+
+      - name: sf_fair_recruitment_awareness
+        description: >
+          WBL SF 3.2: Whether the government provides
+          awareness-raising measures on fair recruitment
+          policies free from gender discrimination.
+
+      - name: sf_fair_recruitment_awareness_source
+        description: >
+          Source information supporting government
+          awareness-raising measures on fair recruitment.
+
+      # SF 3.3: Flexible work resources
+
+      - name: sf_flexible_work_resources
+        description: >
+          WBL SF 3.3: Whether the government provides
+          instructional resources for the private sector
+          to adopt flexible working arrangements.
+
+      - name: sf_flexible_work_resources_source
+        description: >
+          Source information supporting government
+          resources on flexible working arrangements.
+
+      # SF 3.4: Women's labor market strategy
+
+      - name: sf_women_labor_market_strategy
+        description: >
+          WBL SF 3.4: Whether a national government
+          plan or strategy focuses on women's access
+          to the labor market.
+          Numeric indicator with fractional scores.
+
+      - name: sf_strategy_access_measures
+        description: >
+          WBL SF 3.4.1: Whether the government plan
+          or strategy includes measures to increase
+          women's access to the labor market.
+        data_tests: *yes_no_test
+
+      - name: sf_strategy_access_measures_source
+        description: >
+          Source information for government measures
+          increasing women's labor market access.
+
+      - name: sf_strategy_monitoring
+        description: >
+          WBL SF 3.4.2: Whether the plan or strategy
+          includes institutional arrangements
+          to monitor its implementation.
+        data_tests: *yes_no_test
+
+      - name: sf_strategy_monitoring_source
+        description: >
+          Source information supporting institutional
+          monitoring arrangements.
+
+      - name: sf_strategy_targets
+        description: >
+          WBL SF 3.4.3: Whether the plan or strategy
+          provides result targets and indicators.
+        data_tests: *yes_no_test
+
+      - name: sf_strategy_targets_source
+        description: >
+          Source information supporting the existence
+          of strategy targets and indicators.
+
+      # ======================================
+      # ENFORCEMENT PERCEPTIONS (EP)
+      # ======================================
+
+      - name: ep_right_to_get_job_enforcement
+        description: >
+          WBL EP 3.1: Experts' perceptions of the
+          enforcement of women's right to get a job
+          in the same way as men.
+          Missing observations are permitted.
+
+      - name: ep_recruitment_discrimination_enforcement
+        description: >
+          WBL EP 3.2: Experts' perceptions of
+          enforcement of legislation prohibiting
+          recruitment discrimination based on
+          marital status, parental status or age.
+          Missing observations are permitted.
+
+      - name: ep_employment_discrimination_enforcement
+        description: >
+          WBL EP 3.3: Experts' perceptions of
+          enforcement of legislation prohibiting
+          gender discrimination in employment.
+          Missing observations are permitted.
+
+      - name: ep_flexible_work_enforcement
+        description: >
+          WBL EP 3.4: Experts' perceptions of
+          enforcement of legislation allowing
+          employees to request flexible work.
+          Missing observations are permitted.

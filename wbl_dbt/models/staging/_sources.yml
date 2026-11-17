@@ -1,0 +1,32 @@
+
+version: 2
+
+sources:
+  - name: wbl_raw
+    database: WOMENS_RIGHTS_DB
+    schema: RAW
+    tables:
+      # WBL 2026
+      - name: WBL_ECONOMY_SCORES
+      - name: WBL_2026_REGIONS_INCOME
+      - name: WBL_2026_MOBILITY
+      - name: WBL_2026_SAFETY
+      - name: WBL_2026_WORK
+      - name: WBL_2026_PAY
+      - name: WBL_2026_MARRIAGE
+      - name: WBL_2026_PARENT­HOOD
+      - name: WBL_2026_CHILDCARE
+      - name: WBL_2026_ENTREPRENEURSHIP
+      - name: WBL_2026_ASSETS
+      - name: WBL_2026_PENSION
+
+      # WBL Historical
+      - name: WBL_HISTORICAL_PANEL
+      - name: WBL_HIST_MOBILITY
+      - name: WBL_HIST_WORKPLACE
+      - name: WBL_HIST_PAY
+      - name: WBL_HIST_MARRIAGE
+      - name: WBL_HIST_PARENT­HOOD
+      - name: WBL_HIST_ENTREPRENEURSHIP
+      - name: WBL_HIST_ASSETS
+      - name: WBL_HIST_PENSION

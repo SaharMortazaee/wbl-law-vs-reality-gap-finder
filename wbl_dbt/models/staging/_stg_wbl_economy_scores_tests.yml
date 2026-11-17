@@ -1,0 +1,22 @@
+
+version: 2
+
+models:
+  - name: stg_wbl_economy_scores
+    description: "Cleaned WBL 2026 economy-level scores."
+
+    columns:
+      - name: economy
+        description: "Economy name."
+        data_tests:
+          - not_null
+
+      - name: economy_code
+        description: "World Bank economy identifier."
+        data_tests:
+          - not_null
+
+      - name: report_year
+        description: "WBL report year."
+        data_tests:
+          - not_null

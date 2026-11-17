@@ -1,0 +1,414 @@
+
+version: 2
+
+models:
+  - name: stg_wbl_pay
+    description: >
+      WBL 2026 detailed Pay indicators for 190 economies.
+
+      LF = Legal Framework
+      SF = Supportive Framework
+      EP = Enforcement Perceptions
+
+      Economy information columns are standardized
+      using lowercase names.
+
+      Numeric scores are converted to FLOAT, including
+      fractional indicator scores. Yes/No indicators
+      remain text.
+
+      Three verified duplicate topic-score columns
+      are excluded.
+
+      Legal references and supporting sources are
+      preserved with descriptive column names.
+
+      EP measures experts' perceptions of enforcement,
+      not directly observed enforcement outcomes.
+      Missing EP observations are permitted.
+
+    columns:
+
+      # ======================================
+      # Economy information
+      # ======================================
+
+      - name: economy
+        description: "Economy name as provided by WBL."
+        data_tests:
+          - not_null
+
+      - name: economy_code
+        description: "WBL economy code."
+
+      - name: iso_code
+        description: "ISO country or economy code."
+
+      - name: region
+        description: "Geographic region assigned by WBL."
+
+      - name: income_group
+        description: >
+          Economy income classification.
+          Missing values are permitted.
+
+      - name: report_year
+        description: "WBL reporting year."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2026]
+                quote: false
+
+      # ======================================
+      # Overall Pay topic scores
+      # ======================================
+
+      - name: lf_pay_score
+        description: >
+          Pay Legal Framework topic score, 0-100.
+          Measures legal protections related to
+          women's employment and remuneration.
+        data_tests:
+          - not_null
+
+      - name: sf_pay_score
+        description: >
+          Pay Supportive Framework topic score, 0-100.
+          Measures policies and mechanisms supporting
+          women's employment and equal pay.
+        data_tests:
+          - not_null
+
+      - name: ep_pay_score
+        description: >
+          Pay Enforcement Perceptions topic score, 0-100.
+          Based on experts' perceptions of enforcement.
+          Missing observations are permitted.
+
+      # ======================================
+      # LEGAL FRAMEWORK (LF)
+      # ======================================
+
+      # LF 4.1: Equal remuneration
+
+      - name: lf_equal_pay
+        description: >
+          WBL LF 4.1: Whether the law mandates equal
+          remuneration for work of equal value.
+
+      - name: lf_equal_pay_legal_basis
+        description: >
+          Legal basis supporting equal remuneration
+          for work of equal value (LF 4.1).
+
+      # LF 4.2: Night work
+
+      - name: lf_night_work
+        description: >
+          WBL LF 4.2: Whether women can work at night
+          in the same way as men.
+
+      - name: lf_night_work_legal_basis
+        description: >
+          Legal basis supporting women's right
+          to work at night (LF 4.2).
+
+      # LF 4.3: Dangerous jobs
+
+      - name: lf_dangerous_jobs
+        description: >
+          WBL LF 4.3: Women's legal ability to work
+          in jobs deemed dangerous.
+
+      - name: lf_hazardous_jobs
+        description: >
+          WBL LF 4.3.1: Whether women can work
+          in hazardous jobs in the same way as men.
+        data_tests: &yes_no_test
+          - accepted_values:
+              arguments:
+                values: ['Yes', 'No']
+
+      - name: lf_hazardous_jobs_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to hazardous jobs (LF 4.3.1).
+
+      - name: lf_arduous_jobs
+        description: >
+          WBL LF 4.3.2: Whether women can work
+          in arduous jobs in the same way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_arduous_jobs_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to arduous jobs (LF 4.3.2).
+
+      - name: lf_morally_restricted_jobs
+        description: >
+          WBL LF 4.3.3: Whether women can work
+          in jobs deemed morally inappropriate
+          in the same way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_morally_restricted_jobs_legal_basis
+        description: >
+          Legal basis concerning women's access
+          to jobs deemed morally inappropriate
+          (LF 4.3.3).
+
+      - name: lf_no_dangerous_job_restrictions
+        description: >
+          WBL LF 4.3.4: Whether the law is free
+          of provisions explicitly granting authorities
+          the power to restrict women's access
+          to dangerous jobs.
+        data_tests: *yes_no_test
+
+      - name: lf_no_dangerous_job_restrictions_legal_basis
+        description: >
+          Legal basis concerning government authority
+          to restrict women's access to dangerous jobs
+          (LF 4.3.4).
+
+      # LF 4.4: Economic sectors
+
+      - name: lf_economic_sectors
+        description: >
+          WBL LF 4.4: Women's legal ability to work
+          across economic sectors in the same way
+          as men.
+
+      - name: lf_mining
+        description: >
+          WBL LF 4.4.1: Whether women can work
+          in the mining sector in the same way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_mining_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the mining sector (LF 4.4.1).
+
+      - name: lf_construction
+        description: >
+          WBL LF 4.4.2: Whether women can work
+          in the construction sector in the same
+          way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_construction_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the construction sector (LF 4.4.2).
+
+      - name: lf_manufacturing
+        description: >
+          WBL LF 4.4.3: Whether women can work
+          in the manufacturing sector in the same
+          way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_manufacturing_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the manufacturing sector (LF 4.4.3).
+
+      - name: lf_agriculture
+        description: >
+          WBL LF 4.4.4: Whether women can work
+          in the agricultural sector in the same
+          way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_agriculture_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the agricultural sector (LF 4.4.4).
+
+      - name: lf_transportation
+        description: >
+          WBL LF 4.4.5: Whether women can work
+          in the transportation sector in the same
+          way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_transportation_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the transportation sector (LF 4.4.5).
+
+      - name: lf_energy
+        description: >
+          WBL LF 4.4.6: Whether women can work
+          in the energy sector in the same way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_energy_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the energy sector (LF 4.4.6).
+
+      - name: lf_water_sector
+        description: >
+          WBL LF 4.4.7: Whether women can work
+          in the water sector in the same way as men.
+        data_tests: *yes_no_test
+
+      - name: lf_water_sector_legal_basis
+        description: >
+          Legal basis supporting women's access
+          to the water sector (LF 4.4.7).
+
+      - name: lf_no_sector_restrictions
+        description: >
+          WBL LF 4.4.8: Whether the law is free
+          of provisions explicitly granting authorities
+          the power to restrict women's access
+          to different economic sectors.
+        data_tests: *yes_no_test
+
+      - name: lf_no_sector_restrictions_legal_basis
+        description: >
+          Legal basis concerning government authority
+          to restrict women's access to economic
+          sectors (LF 4.4.8).
+
+      # ======================================
+      # SUPPORTIVE FRAMEWORK (SF)
+      # ======================================
+
+      # SF 4.1: Employment and salary data
+
+      - name: sf_employment_salary_data
+        description: >
+          WBL SF 4.1: Whether the government provides
+          anonymized sex-disaggregated data on employment
+          and salaries across economic sectors.
+
+      - name: sf_employment_data
+        description: >
+          WBL SF 4.1.1: Whether the government
+          publishes sex-disaggregated employment
+          data across economic sectors.
+
+      - name: sf_employment_data_source
+        description: >
+          Source information for government publication
+          of sex-disaggregated employment data
+          (SF 4.1.1).
+
+      - name: sf_salary_data
+        description: >
+          WBL SF 4.1.2: Whether the government
+          publishes sex-disaggregated salary data
+          across economic sectors.
+
+      - name: sf_salary_data_source
+        description: >
+          Source information for government publication
+          of sex-disaggregated salary data (SF 4.1.2).
+
+      # SF 4.2: Pay transparency and enforcement
+
+      - name: sf_pay_transparency
+        description: >
+          WBL SF 4.2: Whether pay transparency measures
+          or mechanisms to enforce equal-pay legislation
+          are in place.
+
+      - name: sf_pay_transparency_measures
+        description: >
+          WBL SF 4.2.1: Whether pay transparency
+          measures are in place to address the pay gap.
+        data_tests: *yes_no_test
+
+      - name: sf_pay_transparency_measures_source
+        description: >
+          Source information supporting the existence
+          of pay transparency measures (SF 4.2.1).
+
+      - name: sf_equal_pay_mechanisms
+        description: >
+          WBL SF 4.2.2: Whether enforcement mechanisms
+          exist to ensure compliance with equal-pay
+          legislation.
+        data_tests: *yes_no_test
+
+      - name: sf_equal_pay_mechanisms_source
+        description: >
+          Source information for mechanisms supporting
+          compliance with equal-pay legislation
+          (SF 4.2.2).
+
+      # SF 4.3: Occupational safety
+
+      - name: sf_occupational_safety
+        description: >
+          WBL SF 4.3: Whether gender-sensitive
+          occupational safety and health public policies
+          apply to the private sector.
+
+      - name: sf_occupational_safety_source
+        description: >
+          Source information for gender-sensitive
+          occupational safety and health policies
+          (SF 4.3).
+
+      # SF 4.4: STEM initiatives
+
+      - name: sf_stem_initiatives
+        description: >
+          WBL SF 4.4: Whether government-led initiatives
+          encourage women's participation in science,
+          technology, engineering and mathematics (STEM).
+
+      - name: sf_stem_initiatives_source
+        description: >
+          Source information for government-led
+          initiatives supporting women's participation
+          in STEM fields (SF 4.4).
+
+      # ======================================
+      # ENFORCEMENT PERCEPTIONS (EP)
+      # ======================================
+
+      # EP 4.1: Equal remuneration
+
+      - name: ep_equal_pay_enforcement
+        description: >
+          WBL EP 4.1: Experts' perceptions of the extent
+          to which public authorities enforce legislation
+          mandating equal remuneration for work
+          of equal value.
+          Missing observations are permitted.
+
+      # EP 4.2: Night work
+
+      - name: ep_night_work_enforcement
+        description: >
+          WBL EP 4.2: Experts' perceptions of the extent
+          to which public authorities enforce women's
+          right to work at night in the same way as men.
+          Missing observations are permitted.
+
+      # EP 4.3: Dangerous jobs
+
+      - name: ep_dangerous_jobs_enforcement
+        description: >
+          WBL EP 4.3: Experts' perceptions of the extent
+          to which public authorities enforce women's
+          right to work in jobs deemed dangerous.
+          Missing observations are permitted.
+
+      # EP 4.4: Economic sectors
+
+      - name: ep_economic_sectors_enforcement
+        description: >
+          WBL EP 4.4: Experts' perceptions of the extent
+          to which public authorities enforce women's
+          right to work across economic sectors.
+          Missing observations are permitted.

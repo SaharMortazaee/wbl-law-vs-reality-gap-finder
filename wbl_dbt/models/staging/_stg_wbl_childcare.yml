@@ -1,0 +1,392 @@
+
+version: 2
+
+models:
+  - name: stg_wbl_childcare
+    description: >
+      WBL 2026 detailed Childcare indicators for 190 economies.
+
+      LF = Legal Framework
+      SF = Supportive Framework
+      EP = Enforcement Perceptions
+
+      Original positional RAW columns (c1-c58) are renamed
+      using the verified WBL column mapping.
+
+      Numeric scores are converted to FLOAT, including
+      fractional indicator scores. Yes/No indicators remain
+      text. Three verified duplicate topic-score columns
+      are excluded.
+
+      EP measures experts' perceptions of enforcement,
+      not directly observed enforcement outcomes.
+      Missing EP values are permitted.
+
+    columns:
+
+      # ======================================
+      # Economy information
+      # ======================================
+
+      - name: economy
+        description: "Economy name as provided by WBL."
+        data_tests:
+          - not_null
+
+      - name: economy_code
+        description: "WBL economy code."
+        data_tests:
+          - not_null
+
+      - name: iso_code
+        description: "ISO country or economy code."
+
+      - name: region
+        description: "Geographic region assigned by WBL."
+
+      - name: income_group
+        description: "Economy income classification."
+
+      - name: report_year
+        description: "WBL reporting year."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2026]
+                quote: false
+
+      # ======================================
+      # Overall Childcare topic scores
+      # ======================================
+
+      - name: lf_childcare_score
+        description: >
+          Childcare Legal Framework topic score, 0-100.
+          Represents legal provisions related to childcare.
+        data_tests:
+          - not_null
+
+      - name: sf_childcare_score
+        description: >
+          Childcare Supportive Framework topic score, 0-100.
+          Represents government mechanisms and policies
+          supporting childcare services.
+        data_tests:
+          - not_null
+
+      - name: ep_childcare_score
+        description: >
+          Childcare Enforcement Perceptions topic score, 0-100.
+          Based on experts' perceptions of enforcement.
+          Missing observations are allowed.
+
+      # ======================================
+      # LEGAL FRAMEWORK (LF)
+      # ======================================
+
+      # LF 7.1: Childcare provision
+
+      - name: lf_childcare_provision
+        description: >
+          WBL LF 7.1: Whether the law establishes
+          the provision of center-based childcare services.
+
+      - name: lf_government_childcare
+        description: >
+          WBL LF 7.1.1: Whether the law establishes
+          the provision of center-based childcare
+          services by the government.
+        data_tests: &yes_no_test
+          - accepted_values:
+              arguments:
+                values: ['Yes', 'No']
+
+      - name: lf_government_childcare_legal_basis
+        description: >
+          Legal basis supporting the government childcare
+          provision indicator (LF 7.1.1).
+
+      - name: lf_private_childcare
+        description: >
+          WBL LF 7.1.2: Whether the law establishes
+          the provision of childcare services
+          by private centers.
+        data_tests: *yes_no_test
+
+      - name: lf_private_childcare_legal_basis
+        description: >
+          Legal basis supporting the private childcare
+          provision indicator (LF 7.1.2).
+
+      - name: lf_employer_childcare
+        description: >
+          WBL LF 7.1.3: Whether the law establishes
+          childcare provision by employers without
+          making it conditional on female employees.
+        data_tests: *yes_no_test
+
+      - name: lf_employer_childcare_legal_basis
+        description: >
+          Legal basis supporting employer-provided
+          childcare (LF 7.1.3).
+
+      # LF 7.2: Support for families
+
+      - name: lf_family_support
+        description: >
+          WBL LF 7.2: Whether the law establishes
+          any form of support for families
+          for childcare services.
+
+      - name: lf_family_financial_support
+        description: >
+          WBL LF 7.2.1: Whether the law establishes
+          financial support for families
+          for childcare services.
+        data_tests: *yes_no_test
+
+      - name: lf_family_financial_support_legal_basis
+        description: >
+          Legal basis supporting financial assistance
+          for families (LF 7.2.1).
+
+      - name: lf_family_tax_incentives
+        description: >
+          WBL LF 7.2.2: Whether the law establishes
+          tax incentives for families
+          for childcare services.
+        data_tests: *yes_no_test
+
+      - name: lf_family_tax_legal_basis
+        description: >
+          Legal basis supporting family childcare
+          tax incentives (LF 7.2.2).
+
+      # LF 7.3: Support for nonstate providers
+
+      - name: lf_nonstate_provider_support
+        description: >
+          WBL LF 7.3: Whether the law establishes
+          support for nonstate childcare providers.
+
+      - name: lf_private_center_financial_support
+        description: >
+          WBL LF 7.3.1: Whether the law establishes
+          financial support for private childcare centers.
+        data_tests: *yes_no_test
+
+      - name: lf_private_center_support_legal_basis
+        description: >
+          Legal basis supporting financial assistance
+          to private childcare centers (LF 7.3.1).
+
+      - name: lf_private_center_tax_incentives
+        description: >
+          WBL LF 7.3.2: Whether the law establishes
+          tax incentives for private childcare centers.
+        data_tests: *yes_no_test
+
+      - name: lf_private_center_tax_legal_basis
+        description: >
+          Legal basis supporting tax incentives
+          for private childcare centers (LF 7.3.2).
+
+      - name: lf_employer_financial_support
+        description: >
+          WBL LF 7.3.3: Whether the law establishes
+          financial support for employers providing
+          or supporting childcare for their employees.
+        data_tests: *yes_no_test
+
+      - name: lf_employer_support_legal_basis
+        description: >
+          Legal basis supporting financial assistance
+          for employer-supported childcare (LF 7.3.3).
+
+      - name: lf_employer_tax_incentives
+        description: >
+          WBL LF 7.3.4: Whether the law establishes
+          tax incentives for employers providing
+          or supporting childcare for their employees.
+        data_tests: *yes_no_test
+
+      - name: lf_employer_tax_legal_basis
+        description: >
+          Legal basis supporting employer childcare
+          tax incentives (LF 7.3.4).
+
+      # LF 7.4: Childcare quality standards
+
+      - name: lf_quality_standards
+        description: >
+          WBL LF 7.4: Whether the law establishes
+          quality standards for center-based childcare.
+          Numeric indicator with fractional scores.
+
+      - name: lf_caregiver_ratio_or_group_size
+        description: >
+          WBL LF 7.4.1: Whether the law establishes
+          caregiver-to-child ratios or maximum group
+          sizes in public or private childcare centers.
+        data_tests: *yes_no_test
+
+      - name: lf_caregiver_ratio_legal_basis
+        description: >
+          Legal basis for caregiver-to-child ratios
+          or maximum group sizes (LF 7.4.1).
+
+      - name: lf_educator_training
+        description: >
+          WBL LF 7.4.2: Whether the law establishes
+          minimum specialized education or training
+          requirements for childcare educators.
+        data_tests: *yes_no_test
+
+      - name: lf_educator_training_legal_basis
+        description: >
+          Legal basis for minimum education or training
+          requirements for childcare educators (LF 7.4.2).
+
+      - name: lf_inspection_or_reporting
+        description: >
+          WBL LF 7.4.3: Whether the law establishes
+          mandatory periodic childcare inspections
+          or reporting to authorized bodies.
+        data_tests: *yes_no_test
+
+      - name: lf_inspection_legal_basis
+        description: >
+          Legal basis for mandatory childcare inspections
+          or reporting requirements (LF 7.4.3).
+
+      # ======================================
+      # SUPPORTIVE FRAMEWORK (SF)
+      # ======================================
+
+      # SF 7.1: Provider registry
+
+      - name: sf_provider_registry
+        description: >
+          WBL SF 7.1: Whether a publicly available
+          registry or database of childcare providers exists.
+
+      - name: sf_provider_registry_source
+        description: >
+          Source information supporting the publicly
+          available childcare provider registry indicator.
+
+      # SF 7.2: Financial support for parents
+
+      - name: sf_parent_application_procedure
+        description: >
+          WBL SF 7.2: Whether a clearly outlined
+          application procedure exists for parents
+          requesting government financial support
+          for childcare services.
+
+      - name: sf_parent_application_source
+        description: >
+          Source information for the parental financial
+          support application procedure (SF 7.2).
+
+      # SF 7.3: Application procedures for providers
+
+      - name: sf_nonstate_application_procedure
+        description: >
+          WBL SF 7.3: Whether clearly outlined
+          procedures exist for nonstate childcare
+          providers requesting government financial support.
+
+      - name: sf_private_center_application
+        description: >
+          WBL SF 7.3.1: Whether private childcare centers
+          have a clearly outlined application procedure
+          for government financial support.
+        data_tests: *yes_no_test
+
+      - name: sf_private_center_application_source
+        description: >
+          Source information for private childcare
+          center application procedures (SF 7.3.1).
+
+      - name: sf_employer_application
+        description: >
+          WBL SF 7.3.2: Whether employers have a clearly
+          outlined application procedure for requesting
+          government financial support for childcare.
+        data_tests: *yes_no_test
+
+      - name: sf_employer_application_source
+        description: >
+          Source information for employer applications
+          for childcare financial support (SF 7.3.2).
+
+      # SF 7.4: Childcare quality information
+
+      - name: sf_quality_reporting
+        description: >
+          WBL SF 7.4: Whether the government publishes
+          reports on the quality of childcare services.
+          Numeric indicator with fractional scores.
+
+      - name: sf_broad_quality_reports
+        description: >
+          WBL SF 7.4.1: Whether the government publishes
+          broad reports benchmarking the quality
+          of childcare services.
+        data_tests: *yes_no_test
+
+      - name: sf_broad_quality_reports_source
+        description: >
+          Source information for government reports
+          benchmarking childcare service quality
+          (SF 7.4.1).
+
+      - name: sf_individual_provider_quality_info
+        description: >
+          WBL SF 7.4.2: Whether the government provides
+          open-data information or reports assessing
+          the quality of individual childcare providers.
+          Missing values are permitted.
+        data_tests: *yes_no_test
+
+      - name: sf_individual_provider_quality_source
+        description: >
+          Source information for individual childcare
+          provider quality assessments (SF 7.4.2).
+          Missing source values are permitted.
+
+      # ======================================
+      # ENFORCEMENT PERCEPTIONS (EP)
+      # ======================================
+
+      - name: ep_childcare_provision_enforcement
+        description: >
+          WBL EP 7.1: Experts' perceptions of the extent
+          to which public authorities enforce legislation
+          establishing center-based childcare provision.
+          Missing observations are permitted.
+
+      - name: ep_family_support_enforcement
+        description: >
+          WBL EP 7.2: Experts' perceptions of the extent
+          to which public authorities enforce legislation
+          establishing support for families
+          for childcare services.
+          Missing observations are permitted.
+
+      - name: ep_nonstate_support_enforcement
+        description: >
+          WBL EP 7.3: Experts' perceptions of the extent
+          to which public authorities enforce legislation
+          supporting nonstate childcare providers.
+          Missing observations are permitted.
+
+      - name: ep_quality_standards_enforcement
+        description: >
+          WBL EP 7.4: Experts' perceptions of the extent
+          to which public authorities enforce legislation
+          establishing quality standards for center-based
+          childcare services.
+          Missing observations are permitted.

@@ -1,0 +1,17 @@
+name: 'wbl_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'wbl_dbt'
+
+model-paths: ['models']
+
+models:
+  wbl_dbt:
+    staging:
+      +schema: staging
+      +materialized: view
+
+    analytics:
+      +schema: analytics
+      +materialized: table
