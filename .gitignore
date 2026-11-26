@@ -33,3 +33,6 @@ Thumbs.db
 !/data/metadata/
 /data/metadata/*
 !/data/metadata/wbl_column_mapping.csv
+
+# dbt user configuration
+.user.yml
