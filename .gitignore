@@ -36,3 +36,6 @@ Thumbs.db
 
 # dbt user configuration
 .user.yml
+
+# Local VS Code settings
+.vscode/
