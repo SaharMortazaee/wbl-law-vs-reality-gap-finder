@@ -14,6 +14,20 @@ The repository contains the code for data ingestion, transformation, quality tes
 - **dbt Core:** Data transformation, analytical modeling, and testing.
 - **Power BI:** Data visualization and analysis.
 
+## Python Requirements
+
+This project was developed using Python 3.10.11.
+
+The required Python packages and their versions are listed in `requirements.txt`.
+
+To install them, run the following command from the project's root directory:
+
+`python -m pip install -r requirements.txt`
+
+Using a virtual environment is recommended to keep project dependencies separate.
+
+Azure, Snowflake, and Power BI require additional configuration and appropriate access.
+
 ## Repository Structure
 
 | Directory / File | Description |
@@ -26,6 +40,7 @@ The repository contains the code for data ingestion, transformation, quality tes
 | `wbl_dbt/tests/` | Custom SQL data quality tests |
 | `wbl_dbt/dbt_project.yml` | dbt project configuration |
 | `.gitignore` | Git exclusion rules |
+| `requirements.txt` | Python packages and versions required for the project |
 
 
 ## Data Pipeline
